@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logaratchagan — Computer Science Student</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAFAF7;
+    --ink:#161616;
+    --ink-soft:#5B5B58;
+    --red:#DA1A2B;
+    --line:#DEDDD6;
+    --panel:#F1F0EA;
+    --white:#FFFFFF;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;background:var(--red);display:inline-block;}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,250,247,.9);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 32px;max-width:var(--max);margin:0 auto;
+  }
+  .nav-mark{font-family:'Archivo',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em;}
+  .nav-mark span{color:var(--red);}
+  .nav-links{display:flex;gap:28px;font-family:'JetBrains Mono',monospace;font-size:13px;}
+  .nav-links a{color:var(--ink-soft);transition:color .15s;}
+  .nav-links a:hover{color:var(--red);}
+  .nav-links{display:none;}
+  @media(min-width:720px){.nav-links{display:flex;}}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:96px 0 64px;
+    border-bottom:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:56px 56px;
+    opacity:.35;
+    mask-image:linear-gradient(to bottom, black, transparent 80%);
+  }
+  .hero-inner{position:relative;z-index:1;}
+  .hero h1{
+    font-family:'Archivo',sans-serif;
+    font-weight:800;
+    font-size:clamp(42px,8vw,84px);
+    line-height:.98;
+    letter-spacing:-.03em;
+    margin:22px 0 8px;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--red);
+  }
+  .hero .role{
+    font-family:'Archivo',sans-serif;
+    font-weight:600;
+    font-size:clamp(16px,2.4vw,22px);
+    color:var(--ink-soft);
+    margin-bottom:28px;
+  }
+  .hero-bio{max-width:560px;color:var(--ink-soft);font-size:16px;margin-bottom:36px;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono',monospace;
+    font-size:13px;
+    padding:13px 22px;
+    border:1px solid var(--ink);
+    display:inline-flex;align-items:center;gap:8px;
+    transition:.15s;
+  }
+  .btn-primary{background:var(--ink);color:var(--white);}
+  .btn-primary:hover{background:var(--red);border-color:var(--red);}
+  .btn-ghost:hover{border-color:var(--red);color:var(--red);}
+
+  .hero-status{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media(min-width:640px){.hero-status{grid-template-columns:repeat(4,1fr);}}
+  .status-item{
+    position:relative;
+    background:var(--paper);
+    padding:22px 20px 20px;
+    transition:background .18s ease, transform .18s ease;
+  }
+  .status-item::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:var(--red);transform:scaleX(0);transform-origin:left;
+    transition:transform .2s ease;
+  }
+  .status-item:hover{background:var(--white);transform:translateY(-3px);}
+  .status-item:hover::before{transform:scaleX(1);}
+  .status-item .num{font-family:'Archivo',sans-serif;font-weight:700;font-size:28px;}
+  .status-item .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em;margin-top:6px;}
+
+  /* ===== SECTION SHELL ===== */
+  section{padding:72px 0;border-bottom:1px solid var(--line);}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;gap:20px;flex-wrap:wrap;}
+  .sec-head h2{font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(26px,4vw,38px);letter-spacing:-.02em;}
+  .sec-num{font-family:'JetBrains Mono',monospace;color:var(--ink-soft);font-size:13px;}
+
+  /* ===== ABOUT ===== */
+  .about-grid{display:grid;grid-template-columns:1fr;gap:32px;}
+  @media(min-width:800px){.about-grid{grid-template-columns:1.3fr 1fr;}}
+  .about-text p{color:var(--ink-soft);margin-bottom:16px;max-width:56ch;}
+  .about-text p strong{color:var(--ink);font-weight:600;}
+  .skills-panel{background:var(--panel);border:1px solid var(--line);padding:24px;}
+  .skills-panel .eyebrow{margin-bottom:16px;}
+  .skill-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:13.5px;}
+  .skill-row:last-child{border-bottom:none;}
+  .skill-tag{color:var(--ink-soft);font-size:11px;text-transform:uppercase;letter-spacing:.05em;}
+
+  /* ===== PROJECTS ===== */
+  .projects{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);}
+  @media(min-width:800px){.projects{grid-template-columns:1fr 1fr;}}
+  .project-card{
+    background:var(--paper);
+    padding:32px;
+    position:relative;
+    transition:background .15s;
+  }
+  .project-card:hover{background:var(--white);}
+  .project-idx{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--red);margin-bottom:14px;display:block;}
+  .project-card h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:22px;margin-bottom:10px;letter-spacing:-.01em;}
+  .project-card p{color:var(--ink-soft);font-size:14.5px;margin-bottom:18px;max-width:44ch;}
+  .stack-list{display:flex;flex-wrap:wrap;gap:8px;}
+  .stack-chip{
+    font-family:'JetBrains Mono',monospace;
+    font-size:11px;
+    padding:4px 10px;
+    border:1px solid var(--line);
+    color:var(--ink-soft);
+  }
+
+  /* ===== EDUCATION (timeline) ===== */
+  .timeline{border-left:1px solid var(--line);margin-left:6px;}
+  .tl-item{
+    position:relative;padding:14px 16px 36px 32px;margin-left:-16px;
+    transition:transform .2s ease, background .2s ease;
+    cursor:default;
+  }
+  .tl-item:last-child{padding-bottom:14px;}
+  .tl-item::before{
+    content:"";position:absolute;left:-5.5px;top:18px;
+    width:10px;height:10px;background:var(--paper);border:2px solid var(--red);
+    transition:background .2s ease, transform .2s ease;
+  }
+  .tl-item:hover{
+    transform:translateX(10px);
+    background:var(--panel);
+  }
+  .tl-item:hover::before{
+    background:var(--red);
+    transform:scale(1.3);
+  }
+  .tl-item:hover .tl-year{color:var(--ink);}
+  .tl-item:hover h3{color:var(--red);}
+  .tl-year{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--red);margin-bottom:6px;transition:color .2s ease;}
+  .tl-item h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:19px;margin-bottom:4px;transition:color .2s ease;}
+  .tl-item p{color:var(--ink-soft);font-size:14.5px;}
+
+  /* ===== EDUCATION GRID + CAMPUS GALLERY ===== */
+  .education-grid{display:grid;grid-template-columns:1fr;gap:40px;}
+  @media(min-width:840px){.education-grid{grid-template-columns:1fr 1.1fr;}}
+  .campus-gallery{display:flex;flex-direction:column;gap:2px;}
+  .campus-main{width:100%;height:260px;object-fit:cover;display:block;border:1px solid var(--line);}
+  .campus-sub{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+  .campus-sub img{width:100%;height:150px;object-fit:cover;display:block;border:1px solid var(--line);filter:grayscale(15%);transition:filter .2s;}
+  .campus-sub img:hover{filter:grayscale(0%);}
+  .campus-caption{font-size:11.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;margin-top:10px;text-align:right;}
+
+  /* ===== CONTACT ===== */
+  .contact-block{
+    background:var(--ink);
+    color:var(--paper);
+    padding:72px 0;
+  }
+  .contact-block .eyebrow{color:#B8B8B0;}
+  .contact-block .eyebrow::before{background:var(--red);}
+  .contact-block h2{
+    font-family:'Archivo',sans-serif;font-weight:800;
+    font-size:clamp(32px,6vw,58px);letter-spacing:-.03em;
+    margin:20px 0 32px;max-width:14ch;
+  }
+  .contact-links{display:flex;flex-direction:column;gap:0;border-top:1px solid #3A3A38;}
+  .contact-row{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px 0;border-bottom:1px solid #3A3A38;
+    font-family:'JetBrains Mono',monospace;font-size:14px;
+    transition:.15s;
+  }
+  .contact-row:hover{padding-left:10px;color:var(--red);}
+  .contact-row .arrow{opacity:.6;}
+
+  /* ===== CERTIFICATES ===== */
+  .cert-grid{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line);}
+  @media(min-width:760px){.cert-grid{grid-template-columns:1fr 1fr;}}
+  .cert-card{background:var(--paper);display:flex;flex-direction:column;}
+  .cert-thumb{overflow:hidden;border-bottom:1px solid var(--line);background:var(--panel);}
+  .cert-thumb img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .3s ease;}
+  .cert-card:hover .cert-thumb img{transform:scale(1.04);}
+  .cert-info{padding:24px;}
+  .cert-info h3{font-family:'Archivo',sans-serif;font-weight:700;font-size:19px;margin-bottom:8px;}
+  .cert-info p{color:var(--ink-soft);font-size:14px;margin-bottom:18px;max-width:42ch;}
+  .cert-link{
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    background:none;border:1px solid var(--ink);color:var(--ink);
+    padding:10px 18px;cursor:pointer;transition:.15s;
+  }
+  .cert-link:hover{background:var(--red);border-color:var(--red);color:var(--white);}
+
+  .cert-modal{
+    display:none;position:fixed;inset:0;z-index:200;
+    background:rgba(22,22,22,.92);
+    align-items:center;justify-content:center;
+    padding:32px;
+  }
+  .cert-modal.open{display:flex;}
+  .cert-modal-inner{position:relative;max-width:900px;width:100%;}
+  .cert-modal-inner img{width:100%;height:auto;display:block;border:1px solid var(--line);}
+  .cert-modal-close{
+    position:absolute;top:-44px;right:0;
+    font-family:'JetBrains Mono',monospace;font-size:13px;
+    background:none;border:1px solid var(--paper);color:var(--paper);
+    padding:8px 16px;cursor:pointer;transition:.15s;
+  }
+  .cert-modal-close:hover{background:var(--red);border-color:var(--red);}
+
+  footer{padding:28px 32px;text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-soft);background:var(--ink);}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="nav-mark">LOGA<span>/</span>RATCHAGAN</div>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#education">Education</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow">Open to internship opportunities</div>
+    <h1>Logaratchagan<br>turns ideas into <em>interfaces</em>.</h1>
+    <div class="role">B.E. CSE (AI &amp; ML) Student — Web Development</div>
+    <p class="hero-bio">A Computer Science student learning to build across the full stack — from
+      structuring a page with HTML and styling it with CSS, to wiring up interactivity with
+      JavaScript and shipping real features with React and Node.js. Currently completing a
+      B.E. in Computer Science (AI &amp; ML) and looking for a 6-month internship to build
+      production software on a real team.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#work">View Work →</a>
+      <a class="btn btn-ghost" href="Logaratchagan_Resume_2026.pdf" download>Download Resume</a>
+    </div>
+    <div class="hero-status">
+      <div class="status-item"><div class="num">2</div><div class="lbl">Projects Shipped</div></div>
+      <div class="status-item"><div class="num">5+</div><div class="lbl">Core Technologies</div></div>
+      <div class="status-item"><div class="num">7.0</div><div class="lbl">B.E. CGPA / 10</div></div>
+      <div class="status-item"><div class="num">82%</div><div class="lbl">Diploma Score</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-text">
+      <div class="eyebrow" style="margin-bottom:16px;">01 / About</div>
+      <p>I'm <strong>Logaratchagan</strong>, a student pursuing <strong>B.E. Computer
+        Science Engineering (AI &amp; ML)</strong> at KPR Institute of Engineering and
+        Technology. I got into web development by wanting to see my code turn into something
+        people could actually click through, and that's stayed the part I enjoy most —
+        taking a page from a blank file to a working interface.</p>
+      <p>My work so far spans two real projects built from the ground up: a poultry farming
+        website with product listings, image galleries, and contact forms, and a supermarket
+        site focused on clean product browsing. Both pushed me to think carefully about layout,
+        responsiveness, and how a page should feel to actually use, not just how it should
+        look in a screenshot.</p>
+      <p>Alongside web development, I've been building a foundation in Python and core
+        programming concepts, and I'm comfortable working with Git and GitHub for version
+        control. I'm now looking to bring that hands-on experience into a professional team
+        through a <strong>6-month internship</strong>.</p>
+    </div>
+    <div class="skills-panel">
+      <div class="eyebrow">Technical Skills</div>
+      <div class="skill-row"><span>HTML</span><span class="skill-tag">Markup</span></div>
+      <div class="skill-row"><span>CSS</span><span class="skill-tag">Styling</span></div>
+      <div class="skill-row"><span>JavaScript</span><span class="skill-tag">Language</span></div>
+      <div class="skill-row"><span>Python</span><span class="skill-tag">Language</span></div>
+      <div class="skill-row"><span>React.js</span><span class="skill-tag">Framework</span></div>
+      <div class="skill-row"><span>Node.js</span><span class="skill-tag">Runtime</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Selected Work</h2>
+      <div class="sec-num">02 / Projects</div>
+    </div>
+    <div class="projects">
+      <div class="project-card">
+        <span class="project-idx">PROJECT — 01</span>
+        <h3>Poultry Farming Website</h3>
+        <p>A web platform built for the poultry farming domain, covering the core pages and
+          flows needed to present and manage a farming operation online.</p>
+        <div class="stack-list">
+          <span class="stack-chip">HTML</span>
+          <span class="stack-chip">CSS</span>
+          <span class="stack-chip">JavaScript</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <span class="project-idx">PROJECT — 02</span>
+        <h3>Supermarket Website</h3>
+        <p>A supermarket-focused web application with product listings and browsing flows,
+          built to practice front-end web development.</p>
+        <div class="stack-list">
+          <span class="stack-chip">HTML</span>
+          <span class="stack-chip">CSS</span>
+          <span class="stack-chip">JavaScript</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Education</h2>
+      <div class="sec-num">03 / Background</div>
+    </div>
+    <div class="education-grid">
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-year">B.E. — CSE (AI &amp; ML)</div>
+          <h3>KPR Institute of Engineering and Technology</h3>
+          <p>Bachelor of Engineering, Computer Science &amp; Engineering (AI &amp; ML) —
+            Diploma lateral entry, 2-year program — 82% aggregate.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">12th Standard</div>
+          <h3>Government School</h3>
+          <p>Higher secondary education.</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">10th Standard</div>
+          <h3>Government School</h3>
+          <p>Secondary education.</p>
+        </div>
+      </div>
+      <div class="campus-gallery">
+        <img src="images/campus-aerial.jpg" alt="Aerial view of KPR Institute of Engineering and Technology campus" class="campus-main">
+        <div class="campus-sub">
+          <img src="images/campus-building.jpg" alt="KPR Institute academic block">
+          <img src="images/campus-students.jpg" alt="Students at KPR Institute campus">
+        </div>
+        <div class="campus-caption mono">KPR Institute of Engineering and Technology — Campus</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certificates">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Certificates</h2>
+      <div class="sec-num">04 / Recognition</div>
+    </div>
+    <div class="cert-grid">
+      <div class="cert-card">
+        <div class="cert-thumb">
+          <img src="images/cert-ipl-auction.jpg" alt="IPL Auction event certificate — syNECtics'25">
+        </div>
+        <div class="cert-info">
+          <h3>IPL Auction — syNECtics'25</h3>
+          <p>Certificate of participation, National Level Technical Symposium, Dept. of CSE,
+            Nandha Engineering College, Erode.</p>
+          <button class="cert-link" data-cert="images/cert-ipl-auction.jpg">Click here to view →</button>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-thumb">
+          <img src="images/cert-java-training.jpg" alt="Java Training completion certificate — IIT Bombay Spoken Tutorial">
+        </div>
+        <div class="cert-info">
+          <h3>Java Training — IIT Bombay</h3>
+          <p>Completion certificate, Spoken Tutorial Project at IIT Bombay — Score: 95.00%.</p>
+          <button class="cert-link" data-cert="images/cert-java-training.jpg">Click here to view →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="cert-modal" id="certModal">
+  <div class="cert-modal-inner">
+    <button class="cert-modal-close" id="certModalClose">Close ✕</button>
+    <img src="" alt="Certificate preview" id="certModalImg">
+  </div>
+</div>
+
+<section id="contact" style="border-bottom:none;padding:0;">
+  <div class="contact-block">
+    <div class="wrap">
+      <div class="eyebrow">05 / Let's Connect</div>
+      <h2>Thanks for viewing my portfolio.</h2>
+      <div class="contact-links">
+        <a class="contact-row" href="tel:+919629991011">
+          <span>Phone — +91 96299 91011</span><span class="arrow">↗</span>
+        </a>
+        <a class="contact-row" href="mailto:logaratchagan007@gmail.com">
+          <span>Email — logaratchagan007@gmail.com</span><span class="arrow">↗</span>
+        </a>
+        <a class="contact-row" href="https://www.linkedin.com/in/logaratchagan-logan-1b406a41a" target="_blank" rel="noopener">
+          <span>LinkedIn — /in/logaratchagan-logan</span><span class="arrow">↗</span>
+        </a>
+        <a class="contact-row" href="Logaratchagan_Resume_2026.pdf" download>
+          <span>Resume — Download PDF</span><span class="arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Logaratchagan — Built for the web.</footer>
+
+<script>
+  (function(){
+    var modal = document.getElementById('certModal');
+    var modalImg = document.getElementById('certModalImg');
+    var closeBtn = document.getElementById('certModalClose');
+    document.querySelectorAll('.cert-link').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        modalImg.src = btn.getAttribute('data-cert');
+        modal.classList.add('open');
+      });
+    });
+    function closeModal(){
+      modal.classList.remove('open');
+      modalImg.src = '';
+    }
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function(e){
+      if(e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape') closeModal();
+    });
+  })();
+</script>
+</body>
+</html>
